@@ -1,6 +1,42 @@
 let currentMp = 'WB';
 let isPro = localStorage.getItem('isPro') === 'true';
+let proEmail = localStorage.getItem('proEmail') || '';
 let items = JSON.parse(localStorage.getItem('wb_ozon_items') || '[]');
+
+function initAuthUI() {
+    const themeBtn = document.getElementById('themeBtn');
+    if (themeBtn && !document.getElementById('loginBtn')) {
+        const loginBtn = document.createElement('button');
+        loginBtn.id = 'loginBtn';
+        loginBtn.className = 'theme-btn';
+        loginBtn.style.marginLeft = '8px';
+        loginBtn.onclick = openModal;
+        themeBtn.parentNode.appendChild(loginBtn);
+    }
+    const keyInput = document.getElementById('proKeyInput');
+    if (keyInput && !document.getElementById('proEmailInput')) {
+        const emailInput = document.createElement('input');
+        emailInput.type = 'email';
+        emailInput.id = 'proEmailInput';
+        emailInput.placeholder = 'Ваш Email из письма';
+        emailInput.style.cssText = 'width:100%;margin-bottom:8px;box-sizing:border-box;';
+        keyInput.parentNode.parentNode.insertBefore(emailInput, keyInput.parentNode);
+    }
+    updateAuthButton();
+}
+
+function updateAuthButton() {
+    const btn = document.getElementById('loginBtn');
+    if (!btn) return;
+    if (isPro && proEmail) {
+        btn.innerText = '👤 ' + proEmail.split('@')[0] + ' [VIP]';
+        btn.style.borderColor = '#10b981';
+    } else if (isPro) {
+        btn.innerText = '👤 VIP активен';
+    } else {
+        btn.innerText = '👤 Вход / VIP';
+    }
+}
 
 function setMp(mp) {
     currentMp = mp === 'wb' ? 'WB' : 'Ozon';
@@ -118,8 +154,15 @@ function exportCSV() {
 function openModal() { document.getElementById('proModal').style.display = 'flex'; }
 function closeModal() { document.getElementById('proModal').style.display = 'none'; }
 function activatePro() {
-    if (document.getElementById('proKeyInput').value.trim().toUpperCase() === 'PRO2026') {
-        isPro = true; localStorage.setItem('isPro', 'true'); closeModal(); saveAndRender(); checkTrial();
+    const email = (document.getElementById('proEmailInput')?.value || '').trim();
+    const key = document.getElementById('proKeyInput').value.trim().toUpperCase();
+    if (!email || !email.includes('@')) return alert('Введите ваш Email, на который придёт чек и ключ!');
+    if (key === 'PRO2026') {
+        isPro = true;
+        proEmail = email;
+        localStorage.setItem('isPro', 'true');
+        localStorage.setItem('proEmail', email);
+        closeModal(); saveAndRender(); checkTrial(); updateAuthButton();
     } else alert('Неверный ключ (для теста: PRO2026)');
 }
 
@@ -156,4 +199,4 @@ function checkTrial() {
     }
 }
 
-calc(); saveAndRender(); checkTrial();
+initAuthUI(); calc(); saveAndRender(); checkTrial();
