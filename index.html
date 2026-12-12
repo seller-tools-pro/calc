@@ -1,33 +1,46 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <title>Юнит-экономика WB и Ozon PRO</title>
     <style>
         :root{--bg:linear-gradient(135deg,#f3e8ff 0%,#e0e7ff 100%);--card:#ffffff;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--input-bg:#ffffff;--stat-bg:#f9fafb;--stat-b:#e5e7eb}
         body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;--input-bg:#0f172a;--stat-bg:#0f172a;--stat-b:#334155}
         body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:16px;transition:0.2s}
-        .container{max-width:860px;margin:0 auto}.card{background:var(--card);padding:24px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.06);margin-bottom:16px}
+        .container{max-width:860px;margin:0 auto}
+        .card{background:var(--card);padding:24px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.06);margin-bottom:16px}
         .top-row,.promo-bar,.tabs{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
         .promo-bar{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
         .promo-btns,.tab-group,.actions{display:flex;gap:10px;flex-wrap:wrap}
         .theme-btn,.btn-outline{background:var(--input-bg);color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600}
         .trial-btn{background:#10b981;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer}
         .badge-pro{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;border:none}
-        .tabs{margin-bottom:18px}.tab{padding:10px 24px;border-radius:10px;border:none;font-weight:700;cursor:pointer;background:var(--stat-bg);color:var(--muted)}
-        .tab.active.wb{background:#cb11ab;color:#fff}.tab.active.ozon{background:#005bff;color:#fff}
+        .tabs{margin-bottom:18px}
+        .tab{padding:10px 24px;border-radius:10px;border:none;font-weight:700;cursor:pointer;background:var(--stat-bg);color:var(--muted)}
+        .tab.active.wb{background:#cb11ab;color:#fff}
+        .tab.active.ozon{background:#005bff;color:#fff}
         .sec-title{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;margin:14px 0 8px}
         .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
         label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:500}
         input,select{width:100%;padding:9px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);border-radius:8px;box-sizing:border-box;font-size:14px}
         .target-box{margin-top:16px;padding:12px 16px;background:var(--stat-bg);border:1px dashed var(--border);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-        .bar-wrap{margin-top:16px}.bar{height:10px;border-radius:6px;overflow:hidden;display:flex;background:var(--stat-bg);border:1px solid var(--border)}.bar div{height:100%;transition:0.3s}
-        .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px}.legend span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+        .bar-wrap{margin-top:16px}
+        .bar{height:10px;border-radius:6px;overflow:hidden;display:flex;background:var(--stat-bg);border:1px solid var(--border)}
+        .bar div{height:100%;transition:0.3s}
+        .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px}
+        .legend span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
         .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
-        .stat{background:var(--stat-bg);padding:12px;border-radius:10px;border:1px solid var(--stat-b)}.stat-val{font-size:20px;font-weight:800;margin-top:4px}
-        .good{color:#10b981}.bad{color:#ef4444}.btn{padding:10px 16px;border-radius:8px;border:none;font-weight:600;cursor:pointer}.btn-primary{background:#4f46e5;color:#fff}
-        table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--border)}
-        tbody tr{cursor:pointer}tbody tr:hover{background:var(--stat-bg)}
+        .stat{background:var(--stat-bg);padding:12px;border-radius:10px;border:1px solid var(--stat-b)}
+        .stat-val{font-size:20px;font-weight:800;margin-top:4px}
+        .good{color:#10b981}
+        .bad{color:#ef4444}
+        .btn{padding:10px 16px;border-radius:8px;border:none;font-weight:600;cursor:pointer}
+        .btn-primary{background:#4f46e5;color:#fff}
+        table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+        th,td{padding:10px;text-align:left;border-bottom:1px solid var(--border)}
+        tbody tr{cursor:pointer}
+        tbody tr:hover{background:var(--stat-bg)}
         .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;padding:16px}
         .modal-content{background:var(--card);color:var(--text);padding:24px;border-radius:16px;max-width:400px;width:100%}
     </style>
@@ -40,7 +53,7 @@
             <div><button class="theme-btn" id="tBtn" onclick="toggleTheme()">🌙 Тёмная тема</button><button class="theme-btn" id="lBtn" onclick="openModal()" style="margin-left:8px;">👤 Вход / PRO</button></div>
         </div>
         <div class="promo-bar">
-            <span style="font-size:13px;color:var(--muted);">🎁 Бесплатно — 2 товара. Безлимит и выгрузка в Excel в версии PRO:</span>
+            <span style="font-size:13px;color:var(--muted);">🎁 Бесплатно — 2 товара и Excel. Безлимит и сохранение в версии PRO:</span>
             <div class="promo-btns"><button class="trial-btn" id="trialBtn" onclick="openModal()">🎁 Бесплатный PRO на 30 дней</button><button class="badge-pro" id="proBtn" onclick="openModal()">🚀 Открытый бета-тест (0 ₽)</button></div>
         </div>
     </div>
@@ -55,7 +68,7 @@
             <div><label>Ширина (см)</label><input type="number" id="dimW" oninput="calcDim()"></div>
             <div><label>Высота (см)</label><input type="number" id="dimH" oninput="calcDim()"></div>
             <div><label>Коэф. склада (%)</label><input type="number" id="whCoef" oninput="calcDim()"></div>
-            <div><label>Логистика до клиента (₽)</label><input type="number" id="log" oninput="calc()"></div>
+            <div><label>Логистика (авто / вручную, ₽)</label><input type="number" id="log" oninput="calc()"></div>
         </div>
         <div class="sec-title">2. Экономика товара и партии</div>
         <div class="grid">
@@ -90,7 +103,7 @@
             <div class="stat"><label>Вложения в партию</label><div class="stat-val" id="rBatchCost">0 ₽</div></div>
             <div class="stat"><label>Прибыль с партии</label><div class="stat-val good" id="rBatchProfit">0 ₽</div></div>
         </div>
-        <div class="actions" style="margin-top:16px;"><button class="btn btn-primary" onclick="addItem()">+ В таблицу</button><button class="btn-outline" onclick="exportCSV()">📥 Скачать Excel (CSV)</button></div>
+        <div class="actions" style="margin-top:16px;"><button class="btn btn-primary" onclick="addItem()">+ В таблицу</button><button class="btn-outline" onclick="compareBoth()">⚖️ Сравнить WB и Ozon</button><button class="btn-outline" onclick="exportCSV()">📥 Скачать Excel (CSV)</button></div>
     </div>
     <div class="card">
         <div class="top-row"><h3 style="margin:0;">Сравнение товаров (<span id="cnt">0</span>)</h3><span style="font-size:12px;color:var(--muted);" id="limitText">Нажмите на строку для загрузки</span></div>
@@ -109,46 +122,47 @@ function clearFields(){ids.forEach(i=>{if(i!=='taxMode')g(i).value='';});g('taxM
 function fillDemo(){const d={dimL:30,dimW:25,dimH:2,whCoef:100,itemName:'Футболка базовая',price:2500,cost:700,comm:23,buyout:85,taxMode:'inc',tax:7,ads:10,acq:1.5,storage:25,retLog:50,defect:2,batchQty:100,targetProfit:700};Object.keys(d).forEach(k=>g(k).value=d[k]);calcDim();}
 function calcDim(){const vol=(v('dimL')*v('dimW')*v('dimH'))/1000,coef=(v('whCoef')||100)/100;g('volText').innerText=vol.toFixed(1);if(vol>0){const base=mp==='WB'?(vol<=1?45:45+Math.ceil(vol-1)*14):(vol<=1?63:63+Math.ceil(vol-1)*12);g('log').value=Math.round(base*coef);}calc();}
 function metrics(){
-const p=v('price'),c=v('cost'),bo=g('buyout').value===''?1:Math.max(1,v('buyout'))/100,isDiff=g('taxMode').value==='diff';
-const rLog=v('log')>0?(v('log')+(1-bo)*v('retLog'))/bo:0,defCost=c*v('defect')/100,fix=c+defCost+rLog+v('storage');
-const mpPct=(v('comm')+v('acq'))/100,adsPct=v('ads')/100,tPct=v('tax')/100,tp=v('targetProfit');
-const basePct=isDiff?mpPct+adsPct:mpPct+adsPct+tPct;
-const preTax=p>0?p-fix-p*basePct:0,taxRub=p>0?(isDiff?Math.max(0,preTax)*tPct:p*tPct):0,prof=p>0?preTax-taxRub:0;
-const effPct=isDiff?(basePct+(1-basePct)*tPct):basePct;
-const z=(fix>0&&effPct<1)?fix/(1-effPct):0,rec=((fix>0||tp>0)&&effPct<1)?(fix+tp)/(1-effPct):0;
-const mpRub=p*mpPct+rLog+v('storage'),adsRub=p*adsPct+taxRub;
-return{p,c,prof,m:p>0?prof/p*100:0,roi:c>0?prof/c*100:0,rLog,z,rec,bc:c*v('batchQty'),bp:prof*v('batchQty'),sCost:p>0?(c+defCost)/p*100:0,sMp:p>0?mpRub/p*100:0,sAds:p>0?adsRub/p*100:0};
+    const p=v('price'),c=v('cost'),bo=g('buyout').value===''?1:Math.max(1,v('buyout'))/100,isDiff=g('taxMode').value==='diff';
+    const rLog=v('log')>0?(v('log')+(1-bo)*v('retLog'))/bo:0,defCost=c*v('defect')/100,fix=c+defCost+rLog+v('storage');
+    const mpPct=(v('comm')+v('acq'))/100,adsPct=v('ads')/100,tPct=v('tax')/100,tp=v('targetProfit');
+    const basePct=isDiff?mpPct+adsPct:mpPct+adsPct+tPct;
+    const preTax=p>0?p-fix-p*basePct:0,taxRub=p>0?(isDiff?Math.max(0,preTax)*tPct:p*tPct):0,prof=p>0?preTax-taxRub:0;
+    const effPct=isDiff?(basePct+(1-basePct)*tPct):basePct;
+    const z=(fix>0&&effPct<1)?fix/(1-effPct):0,rec=((fix>0||tp>0)&&effPct<1)?(fix+tp)/(1-effPct):0;
+    const mpRub=p*mpPct+rLog+v('storage'),adsRub=p*adsPct+taxRub;
+    return{p,c,prof,m:p>0?prof/p*100:0,roi:c>0?prof/c*100:0,rLog,z,rec,bc:c*v('batchQty'),bp:prof*v('batchQty'),sCost:p>0?(c+defCost)/p*100:0,sMp:p>0?mpRub/p*100:0,sAds:p>0?adsRub/p*100:0};
 }
 function calc(){
-const m=metrics();g('rProfit').innerText=Math.round(m.prof)+' ₽';g('rProfit').className='stat-val '+(m.prof>=0?'good':'bad');
-g('rMargin').innerText=m.m.toFixed(1)+'%';g('rRoi').innerText=Math.round(m.roi)+'%';g('rLog').innerText=Math.round(m.rLog)+' ₽';
-g('rZeroPrice').innerText=Math.round(m.z)+' ₽';g('rRecPrice').innerText=Math.round(m.rec)+' ₽';
-g('rBatchCost').innerText=Math.round(m.bc).toLocaleString('ru-RU')+' ₽';
-g('rBatchProfit').innerText=Math.round(m.bp).toLocaleString('ru-RU')+' ₽';g('rBatchProfit').className='stat-val '+(m.bp>=0?'good':'bad');
-const cP=Math.max(0,m.sCost),mP=Math.max(0,m.sMp),aP=Math.max(0,m.sAds),pP=Math.max(0,m.m);
-g('bCost').style.width=cP+'%';g('bMp').style.width=mP+'%';g('bAds').style.width=aP+'%';g('bProf').style.width=pP+'%';
-g('pCost').innerText=cP.toFixed(0)+'%';g('pMp').innerText=mP.toFixed(0)+'%';g('pAds').innerText=aP.toFixed(0)+'%';g('pProf').innerText=m.m.toFixed(0)+'%';
+    const m=metrics();g('rProfit').innerText=Math.round(m.prof)+' ₽';g('rProfit').className='stat-val '+(m.prof>=0?'good':'bad');
+    g('rMargin').innerText=m.m.toFixed(1)+'%';g('rRoi').innerText=Math.round(m.roi)+'%';g('rLog').innerText=Math.round(m.rLog)+' ₽';
+    g('rZeroPrice').innerText=Math.round(m.z)+' ₽';g('rRecPrice').innerText=Math.round(m.rec)+' ₽';
+    g('rBatchCost').innerText=Math.round(m.bc).toLocaleString('ru-RU')+' ₽';
+    g('rBatchProfit').innerText=Math.round(m.bp).toLocaleString('ru-RU')+' ₽';g('rBatchProfit').className='stat-val '+(m.bp>=0?'good':'bad');
+    const cP=Math.max(0,m.sCost),mP=Math.max(0,m.sMp),aP=Math.max(0,m.sAds),pP=Math.max(0,m.m);
+    g('bCost').style.width=cP+'%';g('bMp').style.width=mP+'%';g('bAds').style.width=aP+'%';g('bProf').style.width=pP+'%';
+    g('pCost').innerText=cP.toFixed(0)+'%';g('pMp').innerText=mP.toFixed(0)+'%';g('pAds').innerText=aP.toFixed(0)+'%';g('pProf').innerText=m.m.toFixed(0)+'%';
 }
 function addItem(){if(!pro&&items.length>=2)return openModal();const m=metrics(),row={mp,name:g('itemName').value||'Товар',prof:Math.round(m.prof),m:m.m.toFixed(1)};ids.forEach(i=>row[i]=g(i).value);items.push(row);render();}
+function compareBoth(){if(!pro&&items.length>0)return openModal();const cur=mp,cLog=g('log').value;['wb','ozon'].forEach(m=>{setMp(m);addItem();});setMp(cur==='WB'?'wb':'ozon');if(cLog){g('log').value=cLog;calc();}}
 function loadItem(idx){const it=items[idx];if(!it)return;setMp(it.mp==='WB'?'wb':'ozon');ids.forEach(i=>{if(it[i]!==undefined)g(i).value=it[i];});g('volText').innerText=((v('dimL')*v('dimW')*v('dimH'))/1000).toFixed(1);calc();}
 function delItem(e,i){e.stopPropagation();items.splice(i,1);render();}
 function render(){
-if(pro)localStorage.setItem('wb_ozon_items',JSON.stringify(items));g('cnt').innerText=items.length;
-g('tbl').innerHTML=items.map((it,i)=>`<tr onclick="loadItem(${i})"><td><b>${it.mp}</b></td><td>${it.name}</td><td>${it.price||0} ₽</td><td>${it.cost||0} ₽</td><td class="${it.prof>=0?'good':'bad'}"><b>${it.prof} ₽</b></td><td>${it.m}%</td><td><button onclick="delItem(event,${i})" style="border:none;background:none;cursor:pointer;">✕</button></td></tr>`).join('');
+    if(pro)localStorage.setItem('wb_ozon_items',JSON.stringify(items));g('cnt').innerText=items.length;
+    g('tbl').innerHTML=items.map((it,i)=>`<tr onclick="loadItem(${i})"><td><b>${it.mp}</b></td><td>${it.name}</td><td>${it.price||0} ₽</td><td>${it.cost||0} ₽</td><td class="${it.prof>=0?'good':'bad'}"><b>${it.prof} ₽</b></td><td>${it.m}%</td><td><button onclick="delItem(event,${i})" style="border:none;background:none;cursor:pointer;">✕</button></td></tr>`).join('');
 }
-function exportCSV(){if(!pro)return openModal();let csv='\uFEFFПлощадка;Товар;Цена;Себестоимость;Прибыль;Маржа %\n'+items.map(i=>[i.mp,i.name,i.price,i.cost,i.prof,i.m].join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='unit_economika.csv';a.click();}
+function exportCSV(){if(!items.length)return alert('Сначала добавьте товар в таблицу!');let csv='\uFEFFПлощадка;Товар;Цена;Себестоимость;Прибыль;Маржа %\n'+items.map(i=>[i.mp,i.name,i.price,i.cost,i.prof,i.m].join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='unit_economika.csv';a.click();}
 function openModal(){
-const u=+localStorage.getItem('tUntil')||0,d=Math.max(1,Math.ceil((u-Date.now())/86400000));
-g('mbox').innerHTML=pro?`<h2 style="margin-top:0;">👤 Личный кабинет PRO</h2><p style="font-size:14px;color:var(--muted);">Аккаунт: <b>${mail}</b><br>Статус: <span style="color:#10b981;font-weight:700;">Активен (осталось ${d} дн.)</span></p><button class="btn" style="width:100%;margin-bottom:10px;background:#ef4444;color:#fff;" onclick="logout()">🚪 Выйти из аккаунта</button><button class="btn-outline" style="width:100%;" onclick="g('modal').style.display='none'">Закрыть</button>`:`<h2 style="margin-top:0;">🎁 Бесплатный PRO на 30 дней</h2><p style="font-size:14px;color:var(--muted);">Полный доступ ко всем функциям <b>бесплатно на 30 дней</b>.</p><input type="email" id="em" placeholder="Ваш Email для входа" style="width:100%;margin-bottom:12px;box-sizing:border-box;"><button class="btn btn-primary" style="width:100%;margin-bottom:10px;" onclick="login()">Войти и открыть PRO (0 ₽)</button><button class="btn-outline" style="width:100%;" onclick="g('modal').style.display='none'">Закрыть</button>`;
-g('modal').style.display='flex';
+    const u=+localStorage.getItem('tUntil')||0,d=Math.max(1,Math.ceil((u-Date.now())/86400000));
+    g('mbox').innerHTML=pro?`<h2 style="margin-top:0;">👤 Личный кабинет PRO</h2><p style="font-size:14px;color:var(--muted);">Аккаунт: <b>${mail}</b><br>Статус: <span style="color:#10b981;font-weight:700;">Активен (осталось ${d} дн.)</span></p><button class="btn" style="width:100%;margin-bottom:10px;background:#ef4444;color:#fff;" onclick="logout()">🚪 Выйти из аккаунта</button><button class="btn-outline" style="width:100%;" onclick="g('modal').style.display='none'">Закрыть</button>`:`<h2 style="margin-top:0;">🎁 Бесплатный PRO на 30 дней</h2><p style="font-size:14px;color:var(--muted);">Полный доступ ко всем функциям <b>бесплатно на 30 дней</b>.</p><input type="email" id="em" placeholder="Ваш Email для входа" style="width:100%;margin-bottom:12px;box-sizing:border-box;"><button class="btn btn-primary" style="width:100%;margin-bottom:10px;" onclick="login()">Войти и открыть PRO (0 ₽)</button><button class="btn-outline" style="width:100%;" onclick="g('modal').style.display='none'">Закрыть</button>`;
+    g('modal').style.display='flex';
 }
 function login(){const e=(g('em').value||'').trim().toLowerCase();if(!e.includes('@'))return alert('Введите Email');let u=+localStorage.getItem('b_'+e)||0;if(!u){u=Date.now()+30*86400000;localStorage.setItem('b_'+e,u);}localStorage.setItem('tUntil',u);localStorage.setItem('pMail',e);g('modal').style.display='none';check();}
 function logout(){localStorage.removeItem('tUntil');localStorage.removeItem('pMail');g('modal').style.display='none';check();}
 function check(){
-const u=+localStorage.getItem('tUntil')||0;mail=localStorage.getItem('pMail')||'';pro=u>Date.now()&&!!mail;
-g('lBtn').innerText=pro?'👤 '+mail.split('@')[0]+' [PRO]':'👤 Вход / PRO';
-g('trialBtn').innerText=pro?'⏳ PRO бета: '+Math.max(1,Math.ceil((u-Date.now())/86400000))+' дн.':'🎁 Бесплатный PRO на 30 дней';
-g('proBtn').innerText=pro?'✅ PRO активирован (30 дн.)':'🚀 Открытый бета-тест (0 ₽)';render();
+    const u=+localStorage.getItem('tUntil')||0;mail=localStorage.getItem('pMail')||'';pro=u>Date.now()&&!!mail;
+    g('lBtn').innerText=pro?'👤 '+mail.split('@')[0]+' [PRO]':'👤 Вход / PRO';
+    g('trialBtn').innerText=pro?'⏳ PRO бета: '+Math.max(1,Math.ceil((u-Date.now())/86400000))+' дн.':'🎁 Бесплатный PRO на 30 дней';
+    g('proBtn').innerText=pro?'✅ PRO активирован (30 дн.)':'🚀 Открытый бета-тест (0 ₽)';render();
 }
 function toggleTheme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');localStorage.setItem('th',d?'1':'0');g('tBtn').innerText=d?'☀️ Светлая тема':'🌙 Тёмная тема';}
 if(localStorage.getItem('th')==='1'){document.body.classList.add('dark');g('tBtn').innerText='☀️ Светлая тема';}
