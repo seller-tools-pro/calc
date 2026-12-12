@@ -17,11 +17,13 @@
         .tabs{margin-bottom:18px}.tab{padding:10px 24px;border-radius:10px;border:none;font-weight:700;cursor:pointer;background:var(--stat-bg);color:var(--muted)}
         .tab.active.wb{background:#cb11ab;color:#fff}.tab.active.ozon{background:#005bff;color:#fff}
         .sec-title{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;margin:14px 0 8px}
-        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
         label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:500}
-        input{width:100%;padding:9px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);border-radius:8px;box-sizing:border-box;font-size:14px}
+        input,select{width:100%;padding:9px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);border-radius:8px;box-sizing:border-box;font-size:14px}
         .target-box{margin-top:16px;padding:12px 16px;background:var(--stat-bg);border:1px dashed var(--border);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-        .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--border)}
+        .bar-wrap{margin-top:16px}.bar{height:10px;border-radius:6px;overflow:hidden;display:flex;background:var(--stat-bg);border:1px solid var(--border)}.bar div{height:100%;transition:0.3s}
+        .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px}.legend span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+        .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
         .stat{background:var(--stat-bg);padding:12px;border-radius:10px;border:1px solid var(--stat-b)}.stat-val{font-size:20px;font-weight:800;margin-top:4px}
         .good{color:#10b981}.bad{color:#ef4444}.btn{padding:10px 16px;border-radius:8px;border:none;font-weight:600;cursor:pointer}.btn-primary{background:#4f46e5;color:#fff}
         table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--border)}
@@ -47,11 +49,12 @@
             <div class="tab-group"><button class="tab active wb" id="bWb" onclick="setMp('wb')">Wildberries</button><button class="tab" id="bOz" onclick="setMp('ozon')">Ozon</button></div>
             <div class="actions"><button class="btn-outline" onclick="fillDemo()">⚡ Пример</button><button class="btn-outline" onclick="clearFields()">🗑 Очистить поля</button></div>
         </div>
-        <div class="sec-title">1. Габариты упаковки (Объём: <span id="volText">0.0</span> л)</div>
+        <div class="sec-title">1. Габариты упаковки и склад (Объём: <span id="volText">0.0</span> л)</div>
         <div class="grid">
             <div><label>Длина (см)</label><input type="number" id="dimL" oninput="calcDim()"></div>
             <div><label>Ширина (см)</label><input type="number" id="dimW" oninput="calcDim()"></div>
             <div><label>Высота (см)</label><input type="number" id="dimH" oninput="calcDim()"></div>
+            <div><label>Коэф. склада (%)</label><input type="number" id="whCoef" oninput="calcDim()"></div>
             <div><label>Логистика до клиента (₽)</label><input type="number" id="log" oninput="calc()"></div>
         </div>
         <div class="sec-title">2. Экономика товара и партии</div>
@@ -61,10 +64,11 @@
             <div><label>Закупка + упаковка (₽)</label><input type="number" id="cost" oninput="calc()"></div>
             <div><label>Комиссия площадки (%)</label><input type="number" id="comm" oninput="calc()"></div>
             <div><label>Процент выкупа (%)</label><input type="number" id="buyout" oninput="calc()"></div>
-            <div><label>Налог УСН (%)</label><input type="number" id="tax" oninput="calc()"></div>
+            <div><label>Режим налога</label><select id="taxMode" onchange="calc()"><option value="inc">УСН Доходы</option><option value="diff">Доходы − Расходы</option></select></div>
+            <div><label>Ставка налога (%)</label><input type="number" id="tax" oninput="calc()"></div>
             <div><label>Реклама ДРР (%)</label><input type="number" id="ads" oninput="calc()"></div>
             <div><label>Эквайринг (%)</label><input type="number" id="acq" oninput="calc()"></div>
-            <div><label>Хранение и приёмка (₽/шт)</label><input type="number" id="storage" oninput="calc()"></div>
+            <div><label>Хранение и приёмка (₽)</label><input type="number" id="storage" oninput="calc()"></div>
             <div><label>Обратная логистика (₽)</label><input type="number" id="retLog" oninput="calc()"></div>
             <div><label>Процент брака (%)</label><input type="number" id="defect" oninput="calc()"></div>
             <div><label>Партия закупки (шт)</label><input type="number" id="batchQty" oninput="calc()"></div>
@@ -72,6 +76,10 @@
         <div class="target-box">
             <div><span style="font-size:13px;font-weight:600;">🎯 Подбор цены под цель: Хочу зарабатывать чистыми </span><input type="number" id="targetProfit" oninput="calc()" style="width:95px;display:inline-block;padding:5px 8px;"> ₽</div>
             <div style="font-size:14px;">Ставьте цену: <b class="good" id="rRecPrice" style="font-size:18px;">0 ₽</b></div>
+        </div>
+        <div class="bar-wrap">
+            <div class="bar"><div id="bCost" style="background:#6366f1;width:0%"></div><div id="bMp" style="background:#f59e0b;width:0%"></div><div id="bAds" style="background:#ec4899;width:0%"></div><div id="bProf" style="background:#10b981;width:0%"></div></div>
+            <div class="legend"><span><i style="background:#6366f1"></i>Себест.: <b id="pCost">0%</b></span><span><i style="background:#f59e0b"></i>МП и логистика: <b id="pMp">0%</b></span><span><i style="background:#ec4899"></i>Реклама и налог: <b id="pAds">0%</b></span><span><i style="background:#10b981"></i>Прибыль: <b id="pProf">0%</b></span></div>
         </div>
         <div class="results">
             <div class="stat"><label>Чистая прибыль</label><div class="stat-val good" id="rProfit">0 ₽</div></div>
@@ -94,17 +102,22 @@
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc."+"yandex.ru/metrika/tag.js","ym");
 ym(115035521,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});
 let mp='WB',pro=false,mail='',items=JSON.parse(localStorage.getItem('wb_ozon_items')||'[]');
-const ids=['dimL','dimW','dimH','log','itemName','price','cost','comm','buyout','tax','ads','acq','storage','retLog','defect','batchQty','targetProfit'];
+const ids=['dimL','dimW','dimH','whCoef','log','itemName','price','cost','comm','buyout','taxMode','tax','ads','acq','storage','retLog','defect','batchQty','targetProfit'];
 const g=id=>document.getElementById(id),v=id=>+g(id).value||0;
 function setMp(m){mp=m==='wb'?'WB':'Ozon';g('bWb').className=m==='wb'?'tab active wb':'tab';g('bOz').className=m==='ozon'?'tab active ozon':'tab';calcDim();}
-function clearFields(){ids.forEach(i=>g(i).value='');g('volText').innerText='0.0';calc();}
-function fillDemo(){const d={dimL:30,dimW:25,dimH:2,itemName:'Футболка базовая',price:2500,cost:700,comm:23,buyout:85,tax:7,ads:10,acq:1.5,storage:25,retLog:50,defect:2,batchQty:100,targetProfit:700};Object.keys(d).forEach(k=>g(k).value=d[k]);calcDim();}
-function calcDim(){const vol=(v('dimL')*v('dimW')*v('dimH'))/1000;g('volText').innerText=vol.toFixed(1);if(vol>0)g('log').value=mp==='WB'?(vol<=1?45:45+Math.ceil(vol-1)*14):(vol<=1?63:63+Math.ceil(vol-1)*12);calc();}
+function clearFields(){ids.forEach(i=>{if(i!=='taxMode')g(i).value='';});g('taxMode').value='inc';g('volText').innerText='0.0';calc();}
+function fillDemo(){const d={dimL:30,dimW:25,dimH:2,whCoef:100,itemName:'Футболка базовая',price:2500,cost:700,comm:23,buyout:85,taxMode:'inc',tax:7,ads:10,acq:1.5,storage:25,retLog:50,defect:2,batchQty:100,targetProfit:700};Object.keys(d).forEach(k=>g(k).value=d[k]);calcDim();}
+function calcDim(){const vol=(v('dimL')*v('dimW')*v('dimH'))/1000,coef=(v('whCoef')||100)/100;g('volText').innerText=vol.toFixed(1);if(vol>0){const base=mp==='WB'?(vol<=1?45:45+Math.ceil(vol-1)*14):(vol<=1?63:63+Math.ceil(vol-1)*12);g('log').value=Math.round(base*coef);}calc();}
 function metrics(){
-const p=v('price'),c=v('cost'),bo=g('buyout').value===''?1:Math.max(1,v('buyout'))/100;
-const rLog=v('log')>0?(v('log')+(1-bo)*v('retLog'))/bo:0,fix=c+(c*v('defect')/100)+rLog+v('storage');
-const pct=(v('comm')+v('tax')+v('ads')+v('acq'))/100,prof=p>0?p-fix-p*pct:0,tp=v('targetProfit');
-return{p,c,prof,m:p>0?prof/p*100:0,roi:c>0?prof/c*100:0,rLog,z:(fix>0&&pct<1)?fix/(1-pct):0,rec:((fix>0||tp>0)&&pct<1)?(fix+tp)/(1-pct):0,bc:c*v('batchQty'),bp:prof*v('batchQty')};
+const p=v('price'),c=v('cost'),bo=g('buyout').value===''?1:Math.max(1,v('buyout'))/100,isDiff=g('taxMode').value==='diff';
+const rLog=v('log')>0?(v('log')+(1-bo)*v('retLog'))/bo:0,defCost=c*v('defect')/100,fix=c+defCost+rLog+v('storage');
+const mpPct=(v('comm')+v('acq'))/100,adsPct=v('ads')/100,tPct=v('tax')/100,tp=v('targetProfit');
+const basePct=isDiff?mpPct+adsPct:mpPct+adsPct+tPct;
+const preTax=p>0?p-fix-p*basePct:0,taxRub=p>0?(isDiff?Math.max(0,preTax)*tPct:p*tPct):0,prof=p>0?preTax-taxRub:0;
+const effPct=isDiff?(basePct+(1-basePct)*tPct):basePct;
+const z=(fix>0&&effPct<1)?fix/(1-effPct):0,rec=((fix>0||tp>0)&&effPct<1)?(fix+tp)/(1-effPct):0;
+const mpRub=p*mpPct+rLog+v('storage'),adsRub=p*adsPct+taxRub;
+return{p,c,prof,m:p>0?prof/p*100:0,roi:c>0?prof/c*100:0,rLog,z,rec,bc:c*v('batchQty'),bp:prof*v('batchQty'),sCost:p>0?(c+defCost)/p*100:0,sMp:p>0?mpRub/p*100:0,sAds:p>0?adsRub/p*100:0};
 }
 function calc(){
 const m=metrics();g('rProfit').innerText=Math.round(m.prof)+' ₽';g('rProfit').className='stat-val '+(m.prof>=0?'good':'bad');
@@ -112,6 +125,9 @@ g('rMargin').innerText=m.m.toFixed(1)+'%';g('rRoi').innerText=Math.round(m.roi)+
 g('rZeroPrice').innerText=Math.round(m.z)+' ₽';g('rRecPrice').innerText=Math.round(m.rec)+' ₽';
 g('rBatchCost').innerText=Math.round(m.bc).toLocaleString('ru-RU')+' ₽';
 g('rBatchProfit').innerText=Math.round(m.bp).toLocaleString('ru-RU')+' ₽';g('rBatchProfit').className='stat-val '+(m.bp>=0?'good':'bad');
+const cP=Math.max(0,m.sCost),mP=Math.max(0,m.sMp),aP=Math.max(0,m.sAds),pP=Math.max(0,m.m);
+g('bCost').style.width=cP+'%';g('bMp').style.width=mP+'%';g('bAds').style.width=aP+'%';g('bProf').style.width=pP+'%';
+g('pCost').innerText=cP.toFixed(0)+'%';g('pMp').innerText=mP.toFixed(0)+'%';g('pAds').innerText=aP.toFixed(0)+'%';g('pProf').innerText=m.m.toFixed(0)+'%';
 }
 function addItem(){if(!pro&&items.length>=2)return openModal();const m=metrics(),row={mp,name:g('itemName').value||'Товар',prof:Math.round(m.prof),m:m.m.toFixed(1)};ids.forEach(i=>row[i]=g(i).value);items.push(row);render();}
 function loadItem(idx){const it=items[idx];if(!it)return;setMp(it.mp==='WB'?'wb':'ozon');ids.forEach(i=>{if(it[i]!==undefined)g(i).value=it[i];});g('volText').innerText=((v('dimL')*v('dimW')*v('dimH'))/1000).toFixed(1);calc();}
