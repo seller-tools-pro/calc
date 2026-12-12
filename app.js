@@ -6,8 +6,17 @@ function setMp(mp) {
     currentMp = mp === 'wb' ? 'WB' : 'Ozon';
     document.getElementById('tabWb').className = mp === 'wb' ? 'tab active wb' : 'tab';
     document.getElementById('tabOzon').className = mp === 'ozon' ? 'tab active ozon' : 'tab';
-    document.getElementById('comm').value = mp === 'wb' ? 23 : 19;
+    document.getElementById('comm').placeholder = mp === 'wb' ? '23' : '19';
     calcDim();
+}
+
+function clearFields() {
+    ['dimL','dimW','dimH','log','itemName','price','cost','comm','buyout','tax','ads','storage','retLog','defect','batchQty','targetProfit'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+    document.getElementById('volText').innerText = '0.0';
+    calc();
 }
 
 function calcDim() {
@@ -17,13 +26,12 @@ function calcDim() {
     const vol = (l * w * h) / 1000;
     document.getElementById('volText').innerText = vol.toFixed(1);
 
-    let logPrice = 0;
-    if (currentMp === 'WB') {
-        logPrice = vol <= 1 ? 45 : 45 + Math.ceil(vol - 1) * 14;
+    if (vol > 0) {
+        const logPrice = currentMp === 'WB' ? (vol <= 1 ? 45 : 45 + Math.ceil(vol - 1) * 14) : (vol <= 1 ? 63 : 63 + Math.ceil(vol - 1) * 12);
+        document.getElementById('log').value = logPrice;
     } else {
-        logPrice = vol <= 1 ? 63 : 63 + Math.ceil(vol - 1) * 12;
+        document.getElementById('log').value = '';
     }
-    document.getElementById('log').value = logPrice;
     calc();
 }
 
@@ -33,21 +41,28 @@ function getMetrics() {
     const commPct = +document.getElementById('comm').value || 0;
     const log = +document.getElementById('log').value || 0;
     const storage = +document.getElementById('storage').value || 0;
-    const buyout = Math.max(1, +document.getElementById('buyout').value || 100) / 100;
+    const buyoutVal = document.getElementById('buyout').value;
+    const buyout = buyoutVal === '' ? 1 : Math.max(1, +buyoutVal) / 100;
     const taxAds = ((+document.getElementById('tax').value || 0) + (+document.getElementById('ads').value || 0)) / 100;
     const retLog = +document.getElementById('retLog').value || 0;
+    const defectPct = (+document.getElementById('defect').value || 0) / 100;
+    const batchQty = +document.getElementById('batchQty').value || 0;
     const targetProfit = +document.getElementById('targetProfit').value || 0;
 
-    const realLog = (log + (1 - buyout) * retLog) / buyout;
-    const fixedCosts = cost + realLog + storage;
+    const realLog = log > 0 ? (log + (1 - buyout) * retLog) / buyout : 0;
+    const defectCost = cost * defectPct;
+    const fixedCosts = cost + defectCost + realLog + storage;
     const totalPct = (commPct / 100) + taxAds;
 
-    const profit = price - fixedCosts - (price * totalPct);
+    const profit = price > 0 ? price - fixedCosts - (price * totalPct) : 0;
     const margin = price > 0 ? (profit / price) * 100 : 0;
-    const zeroPrice = totalPct < 1 ? fixedCosts / (1 - totalPct) : 0;
-    const recPrice = totalPct < 1 ? (fixedCosts + targetProfit) / (1 - totalPct) : 0;
+    const roi = cost > 0 ? (profit / cost) * 100 : 0;
+    const zeroPrice = (fixedCosts > 0 && totalPct < 1) ? fixedCosts / (1 - totalPct) : 0;
+    const recPrice = ((fixedCosts > 0 || targetProfit > 0) && totalPct < 1) ? (fixedCosts + targetProfit) / (1 - totalPct) : 0;
+    const batchCost = cost * batchQty;
+    const batchProfit = profit * batchQty;
 
-    return { price, cost, profit, margin, realLog, zeroPrice, recPrice };
+    return { price, cost, profit, margin, roi, realLog, zeroPrice, recPrice, batchCost, batchProfit };
 }
 
 function calc() {
@@ -59,6 +74,11 @@ function calc() {
     document.getElementById('rLog').innerText = Math.round(m.realLog) + ' ₽';
     document.getElementById('rZeroPrice').innerText = Math.round(m.zeroPrice) + ' ₽';
     document.getElementById('rRecPrice').innerText = Math.round(m.recPrice) + ' ₽';
+    document.getElementById('rRoi').innerText = Math.round(m.roi) + '%';
+    document.getElementById('rBatchCost').innerText = Math.round(m.batchCost).toLocaleString('ru-RU') + ' ₽';
+    const bpEl = document.getElementById('rBatchProfit');
+    bpEl.innerText = Math.round(m.batchProfit).toLocaleString('ru-RU') + ' ₽';
+    bpEl.className = 'stat-val ' + (m.batchProfit >= 0 ? 'good' : 'bad');
 }
 
 function addItem() {
@@ -69,17 +89,13 @@ function addItem() {
     saveAndRender();
 }
 
-function removeItem(i) {
-    items.splice(i, 1);
-    saveAndRender();
-}
+function removeItem(i) { items.splice(i, 1); saveAndRender(); }
 
 function saveAndRender() {
     if (isPro) localStorage.setItem('wb_ozon_items', JSON.stringify(items));
     document.getElementById('countItems').innerText = items.length;
     document.getElementById('limitText').innerText = isPro ? 'PRO безлимит' : '2 бесплатно';
     if (isPro) document.getElementById('proBtn').innerText = '✅ PRO активирован';
-
     const tbody = document.getElementById('itemsTable');
     tbody.innerHTML = '';
     items.forEach((it, i) => {
@@ -103,15 +119,10 @@ function openModal() { document.getElementById('proModal').style.display = 'flex
 function closeModal() { document.getElementById('proModal').style.display = 'none'; }
 function activatePro() {
     if (document.getElementById('proKeyInput').value.trim().toUpperCase() === 'PRO2026') {
-        isPro = true;
-        localStorage.setItem('isPro', 'true');
-        closeModal();
-        saveAndRender();
+        isPro = true; localStorage.setItem('isPro', 'true'); closeModal(); saveAndRender(); checkTrial();
     } else alert('Неверный ключ (для теста: PRO2026)');
 }
 
-calcDim();
-saveAndRender();
 function toggleTheme() {
     document.body.classList.toggle('dark');
     const isDark = document.body.classList.contains('dark');
@@ -119,6 +130,30 @@ function toggleTheme() {
     document.getElementById('themeBtn').innerText = isDark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
 }
 if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark');
-    document.getElementById('themeBtn').innerText = '☀️ Светлая тема';
+    document.body.classList.add('dark'); document.getElementById('themeBtn').innerText = '☀️ Светлая тема';
 }
+
+function startTrial() {
+    if (isPro) return alert('У вас уже активирован PRO-доступ!');
+    if (localStorage.getItem('trialUsed')) return openModal();
+    localStorage.setItem('trialUntil', Date.now() + 3 * 24 * 60 * 60 * 1000);
+    localStorage.setItem('trialUsed', 'true');
+    checkTrial();
+    alert('Пробный период PRO на 3 дня активирован!');
+}
+
+function checkTrial() {
+    const until = +localStorage.getItem('trialUntil') || 0;
+    const btn = document.getElementById('trialBtn');
+    if (isPro && !until) { if (btn) btn.style.display = 'none'; return; }
+    if (until > Date.now()) {
+        isPro = true;
+        const daysLeft = Math.ceil((until - Date.now()) / (24 * 60 * 60 * 1000));
+        if (btn) { btn.innerText = '⏳ Триал: ' + daysLeft + ' дн.'; btn.style.background = '#059669'; }
+        saveAndRender();
+    } else if (localStorage.getItem('trialUsed')) {
+        if (btn) { btn.innerText = '⌛ Триал завершён'; btn.style.background = '#6b7280'; }
+    }
+}
+
+calc(); saveAndRender(); checkTrial();

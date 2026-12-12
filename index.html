@@ -1,126 +1,122 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Юнит-экономика WB и Ozon PRO — Калькулятор прибыли и габаритов</title>
-    <style>
-        :root {
-            --bg: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%);
-            --card: #ffffff;
-            --text: #1f2937;
-            --muted: #6b7280;
-            --border: #d1d5db;
-            --input-bg: #ffffff;
-            --res-bg: #f5f3ff;
-            --target-bg: #ecfdf5;
-            --target-border: #a7f3d0;
-        }
-        body.dark {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --border: #334155;
-            --input-bg: #0f172a;
-            --res-bg: #0f172a;
-            --target-bg: #064e3b;
-            --target-border: #047857;
-        }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.45; min-height: 100vh; transition: 0.2s; }
-        .container { max-width: 860px; margin: 0 auto; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; flex-wrap: wrap; }
-        .header-btns { display: flex; gap: 10px; align-items: center; }
-        .theme-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 13px; }
-        .badge-pro { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; padding: 9px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; border: none; font-size: 13px; }
-        .card { background: var(--card); padding: 24px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 20px; }
-        .tabs { display: flex; gap: 10px; margin-bottom: 18px; }
-        .tab { padding: 10px 22px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); cursor: pointer; font-weight: 700; }
-        .tab.active.wb { background: #cb11ab; color: #fff; border-color: #cb11ab; }
-        .tab.active.ozon { background: #005bff; color: #fff; border-color: #005bff; }
-        .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin: 16px 0 10px; letter-spacing: 0.5px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
-        .field { display: flex; flex-direction: column; }
-        label { font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
-        input { padding: 9px 11px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 8px; font-size: 15px; }
-        input:focus { outline: none; border-color: #7c3aed; }
-        .target-box { background: var(--target-bg); border: 1px solid var(--target-border); padding: 14px; border-radius: 12px; margin-top: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-        .result-box { margin-top: 18px; padding: 16px; background: var(--res-bg); border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-        .stat { background: var(--card); padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
-        .stat-label { font-size: 12px; color: var(--muted); }
-        .stat-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
-        .good { color: #10b981; } .bad { color: #ef4444; }
-        .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-        .btn { padding: 11px 18px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; font-size: 14px; }
-        .btn-primary { background: #7c3aed; color: #fff; }
-        .btn-outline { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); }
-        table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
-        th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 20px; z-index: 10; }
-        .modal-content { background: var(--card); color: var(--text); padding: 24px; border-radius: 16px; max-width: 400px; width: 100%; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юнит-экономика WB и Ozon PRO</title>
+<style>
+:root{--bg:linear-gradient(135deg,#f3e8ff 0%,#e0e7ff 100%);--card:#ffffff;--text:#1f2937;--muted:#6b7280;--border:#d1d5db;--input-bg:#ffffff;--res-bg:#f5f3ff;--target-bg:#ecfdf5;--target-border:#a7f3d0}
+body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;--input-bg:#0f172a;--res-bg:#0f172a;--target-bg:#064e3b;--target-border:#047857}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px;min-height:100vh;transition:0.2s}
+.container{max-width:860px;margin:0 auto}
+.card{background:var(--card);padding:24px;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,0.08);margin-bottom:20px}
+.top-row,.promo-bar,.tabs{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.promo-bar{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.promo-btns,.tab-group,.actions{display:flex;gap:10px;flex-wrap:wrap}
+.theme-btn,.btn-outline{background:var(--input-bg);color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:13px}
+.trial-btn{background:#10b981;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
+.badge-pro{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;border:none;font-size:13px}
+.tabs{margin-bottom:18px}
+.tab{padding:10px 22px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);cursor:pointer;font-weight:700}
+.tab.active.wb{background:#cb11ab;color:#fff;border-color:#cb11ab}
+.tab.active.ozon{background:#005bff;color:#fff;border-color:#005bff}
+.section-title{font-size:13px;font-weight:700;text-transform:uppercase;color:var(--muted);margin:16px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.field{display:flex;flex-direction:column}
+label{font-size:12px;font-weight:600;margin-bottom:4px;color:var(--muted)}
+input{padding:9px 11px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);border-radius:8px;font-size:15px}
+input::placeholder{color:#9ca3af;opacity:0.7}
+input:focus{outline:none;border-color:#7c3aed}
+.target-box{background:var(--target-bg);border:1px solid var(--target-border);padding:14px;border-radius:12px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.result-box{margin-top:18px;padding:16px;background:var(--res-bg);border-radius:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--card);padding:12px;border-radius:10px;border:1px solid var(--border)}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-val{font-size:18px;font-weight:700;margin-top:4px}
+.good{color:#10b981}.bad{color:#ef4444}
+.actions{margin-top:18px}
+.btn{padding:11px 18px;border-radius:10px;border:none;font-weight:600;cursor:pointer;font-size:14px}
+.btn-primary{background:#7c3aed;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal-content{background:var(--card);color:var(--text);padding:24px;border-radius:16px;max-width:400px;width:100%}
+</style>
 </head>
 <body>
 <div class="container">
-    <div class="header">
-        <div><h1 style="margin:0;font-size:22px;">Калькулятор юнит-экономики PRO</h1><small style="color:var(--muted);">Габариты, возвраты, хранение и подбор цены для WB и Ozon</small></div>
-        <div class="header-btns">
-            <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Тёмная тема</button>
-            <button class="badge-pro" id="proBtn" onclick="openModal()">⭐ Тариф PRO (490 ₽/мес)</button>
-        </div>
-    </div>
-    <div class="card">
-        <div class="tabs">
-            <button class="tab active wb" id="tabWb" onclick="setMp('wb')">Wildberries</button>
-            <button class="tab" id="tabOzon" onclick="setMp('ozon')">Ozon</button>
-        </div>
-        <div class="section-title">1. Габариты упаковки (авторасчёт логистики: <span id="volText">1.5</span> л)</div>
-        <div class="grid">
-            <div class="field"><label>Длина (см)</label><input type="number" id="dimL" value="30" oninput="calcDim()"></div>
-            <div class="field"><label>Ширина (см)</label><input type="number" id="dimW" value="25" oninput="calcDim()"></div>
-            <div class="field"><label>Высота (см)</label><input type="number" id="dimH" value="2" oninput="calcDim()"></div>
-            <div class="field"><label>Логистика до клиента (₽)</label><input type="number" id="log" value="59" oninput="calc()"></div>
-        </div>
-        <div class="section-title">2. Экономика товара</div>
-        <div class="grid">
-            <div class="field"><label>Название товара</label><input type="text" id="itemName" value="Футболка базовая"></div>
-            <div class="field"><label>Цена продажи (₽)</label><input type="number" id="price" value="2500" oninput="calc()"></div>
-            <div class="field"><label>Закупка + упаковка (₽)</label><input type="number" id="cost" value="700" oninput="calc()"></div>
-            <div class="field"><label>Комиссия площадки (%)</label><input type="number" id="comm" value="23" oninput="calc()"></div>
-            <div class="field"><label>Процент выкупа (%)</label><input type="number" id="buyout" value="85" oninput="calc()"></div>
-            <div class="field"><label>Налог УСН (%)</label><input type="number" id="tax" value="7" oninput="calc()"></div>
-            <div class="field"><label>Реклама ДРР (%)</label><input type="number" id="ads" value="10" oninput="calc()"></div>
-            <div class="field"><label>Хранение и приёмка (₽/шт)</label><input type="number" id="storage" value="25" oninput="calc()"></div>
-            <div class="field"><label>Обратная логистика (₽)</label><input type="number" id="retLog" value="50" oninput="calc()"></div>
-        </div>
-        <div class="target-box">
-            <div><strong style="font-size:14px;">🎯 Подбор цены под цель:</strong> <span style="font-size:13px;">Хочу зарабатывать чистыми</span> <input type="number" id="targetProfit" value="700" style="width:85px;padding:6px;" oninput="calc()"> <strong>₽</strong></div>
-            <div style="font-size:15px;">Ставьте цену: <strong class="good" id="rRecPrice" style="font-size:18px;">0 ₽</strong></div>
-        </div>
-        <div class="result-box">
-            <div class="stat"><div class="stat-label">Чистая прибыль</div><div class="stat-val" id="rProfit">0 ₽</div></div>
-            <div class="stat"><div class="stat-label">Маржинальность</div><div class="stat-val" id="rMargin">0%</div></div>
-            <div class="stat"><div class="stat-label">Логистика с возвратами</div><div class="stat-val" id="rLog">0 ₽</div></div>
-            <div class="stat"><div class="stat-label">Мин. цена в ноль</div><div class="stat-val" id="rZeroPrice">0 ₽</div></div>
-        </div>
-        <div class="actions">
-            <button class="btn btn-primary" onclick="addItem()">+ Добавить в сравнение</button>
-            <button class="btn btn-outline" onclick="exportCSV()">📥 Скачать в Excel (PRO)</button>
-        </div>
-    </div>
-    <div class="card">
-        <h2 style="font-size:18px;margin:0;">Сравнение товаров (<span id="countItems">0</span>/<span id="limitText">2 бесплатно</span>)</h2>
-        <div style="overflow-x:auto;"><table><thead><tr><th>Площадка</th><th>Товар</th><th>Цена</th><th>Себест.</th><th>Прибыль</th><th>Маржа</th><th></th></tr></thead><tbody id="itemsTable"></tbody></table></div>
-    </div>
+<div class="card">
+<div class="top-row">
+<div><h1 style="margin:0;font-size:22px;">Калькулятор юнит-экономики PRO</h1><small style="color:var(--muted);">Габариты, возвраты, хранение, ROI и партия для WB и Ozon</small></div>
+<button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Тёмная тема</button>
+</div>
+<div class="promo-bar">
+<span style="font-size:13px;color:var(--muted);">🔥 Бесплатно — 2 товара. Безлимит и выгрузка в Excel в версии PRO:</span>
+<div class="promo-btns">
+<button class="trial-btn" id="trialBtn" onclick="startTrial()">🎁 Пробный период 3 дня</button>
+<button class="badge-pro" id="proBtn" onclick="openModal()">⭐ Тариф PRO (790 ₽ навсегда)</button>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="tabs">
+<div class="tab-group">
+<button class="tab active wb" id="tabWb" onclick="setMp('wb')">Wildberries</button>
+<button class="tab" id="tabOzon" onclick="setMp('ozon')">Ozon</button>
+</div>
+<button class="btn-outline" onclick="clearFields()">🗑 Очистить поля</button>
+</div>
+<div class="section-title">1. Габариты упаковки (объём: <span id="volText">0.0</span> л)</div>
+<div class="grid">
+<div class="field"><label>Длина (см)</label><input type="number" id="dimL" placeholder="30" oninput="calcDim()"></div>
+<div class="field"><label>Ширина (см)</label><input type="number" id="dimW" placeholder="25" oninput="calcDim()"></div>
+<div class="field"><label>Высота (см)</label><input type="number" id="dimH" placeholder="2" oninput="calcDim()"></div>
+<div class="field"><label>Логистика до клиента (₽)</label><input type="number" id="log" placeholder="Авто или вручную" oninput="calc()"></div>
+</div>
+<div class="section-title">2. Экономика товара и партии</div>
+<div class="grid">
+<div class="field"><label>Название товара</label><input type="text" id="itemName" placeholder="Футболка"></div>
+<div class="field"><label>Цена продажи (₽)</label><input type="number" id="price" placeholder="2500" oninput="calc()"></div>
+<div class="field"><label>Закупка + упаковка (₽)</label><input type="number" id="cost" placeholder="700" oninput="calc()"></div>
+<div class="field"><label>Комиссия площадки (%)</label><input type="number" id="comm" placeholder="23" oninput="calc()"></div>
+<div class="field"><label>Процент выкупа (%)</label><input type="number" id="buyout" placeholder="85" oninput="calc()"></div>
+<div class="field"><label>Налог УСН (%)</label><input type="number" id="tax" placeholder="7" oninput="calc()"></div>
+<div class="field"><label>Реклама ДРР (%)</label><input type="number" id="ads" placeholder="10" oninput="calc()"></div>
+<div class="field"><label>Хранение и приёмка (₽/шт)</label><input type="number" id="storage" placeholder="25" oninput="calc()"></div>
+<div class="field"><label>Обратная логистика (₽)</label><input type="number" id="retLog" placeholder="50" oninput="calc()"></div>
+<div class="field"><label>Процент брака (%)</label><input type="number" id="defect" placeholder="2" oninput="calc()"></div>
+<div class="field"><label>Партия закупки (шт)</label><input type="number" id="batchQty" placeholder="100" oninput="calc()"></div>
+</div>
+<div class="target-box">
+<div><strong style="font-size:14px;">🎯 Подбор цены под цель:</strong> <span style="font-size:13px;">Хочу зарабатывать чистыми</span> <input type="number" id="targetProfit" placeholder="700" style="width:85px;padding:6px;" oninput="calc()"> <strong>₽</strong></div>
+<div style="font-size:15px;">Ставьте цену: <strong class="good" id="rRecPrice" style="font-size:18px;">0 ₽</strong></div>
+</div>
+<div class="result-box">
+<div class="stat"><div class="stat-label">Чистая прибыль</div><div class="stat-val" id="rProfit">0 ₽</div></div>
+<div class="stat"><div class="stat-label">Маржинальность</div><div class="stat-val" id="rMargin">0%</div></div>
+<div class="stat"><div class="stat-label">Окупаемость (ROI)</div><div class="stat-val" id="rRoi">0%</div></div>
+<div class="stat"><div class="stat-label">Логистика с возвратами</div><div class="stat-val" id="rLog">0 ₽</div></div>
+<div class="stat"><div class="stat-label">Мин. цена в ноль</div><div class="stat-val" id="rZeroPrice">0 ₽</div></div>
+<div class="stat"><div class="stat-label">Вложения в партию</div><div class="stat-val" id="rBatchCost">0 ₽</div></div>
+<div class="stat"><div class="stat-label">Прибыль с партии</div><div class="stat-val" id="rBatchProfit">0 ₽</div></div>
+</div>
+<div class="actions">
+<button class="btn btn-primary" onclick="addItem()">+ Добавить в сравнение</button>
+<button class="btn-outline" onclick="exportCSV()">📥 Скачать в Excel (PRO)</button>
+</div>
+</div>
+<div class="card">
+<h2 style="font-size:18px;margin:0;">Сравнение товаров (<span id="countItems">0</span>/<span id="limitText">2 бесплатно</span>)</h2>
+<div style="overflow-x:auto;"><table><thead><tr><th>Площадка</th><th>Товар</th><th>Цена</th><th>Себест.</th><th>Прибыль</th><th>Маржа</th><th></th></tr></thead><tbody id="itemsTable"></tbody></table></div>
+</div>
 </div>
 <div class="modal" id="proModal">
-    <div class="modal-content">
-        <h2 style="margin-top:0;">Тариф PRO — 490 ₽/мес</h2>
-        <p style="font-size:14px;color:var(--muted);">Открывает безлимитное добавление товаров в таблицу, автосохранение расчётов и выгрузку отчёта в Excel.</p>
-        <button class="btn btn-primary" style="width:100%;margin-bottom:12px;" onclick="alert('Сюда мы привяжем вашу платёжную ссылку ЮKassa или Prodamus!')">Оплатить 490 ₽ (Карта / СБП)</button>
-        <div style="display:flex;gap:8px;"><input type="text" id="proKeyInput" placeholder="Ключ: PRO2026" style="flex:1;"><button class="btn btn-outline" onclick="activatePro()">Ввод</button></div>
-        <button class="btn btn-outline" style="width:100%;margin-top:12px;" onclick="closeModal()">Закрыть</button>
-    </div>
+<div class="modal-content">
+<h2 style="margin-top:0;">Тариф PRO — <s style="color:var(--muted);font-size:16px;">1 990 ₽</s> 790 ₽ навсегда</h2>
+<p style="font-size:14px;color:var(--muted);">Оплата один раз — доступ остаётся навсегда. Снимает лимит в 2 товара, открывает сохранение расчётов и выгрузку в Excel.</p>
+<button class="btn btn-primary" style="width:100%;margin-bottom:12px;" onclick="alert('Сюда мы привяжем вашу платёжную ссылку ЮKassa!')">Оплатить 790 ₽ (Карта / СБП)</button>
+<div style="display:flex;gap:8px;"><input type="text" id="proKeyInput" placeholder="Ключ: PRO2026" style="flex:1;"><button class="btn-outline" onclick="activatePro()">Ввод</button></div>
+<button class="btn-outline" style="width:100%;margin-top:12px;" onclick="closeModal()">Закрыть</button>
+</div>
 </div>
 <script src="app.js"></script>
 </body>
